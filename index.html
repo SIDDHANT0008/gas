@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Fast & Safe Gas Delivery to Your Home - Order LPG cylinders online." />
+<title>Fast & Safe Gas Delivery</title>
+<style>
+  /* ====== Base / Variables (mobile-first) ====== */
+  :root{
+    --blue:#0d6efd;
+    --dark-blue:#084bb5;
+    --orange:#ff7a00;
+    --bg:#f7fbff;
+    --card:#ffffff;
+    --muted:#6b7280;
+    --glass: rgba(255,255,255,0.7);
+    --radius:16px;
+    --shadow: 0 6px 20px rgba(11, 27, 60, .08);
+    --blur: blur(8px);
+    --max-width:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);
+    color:#0b1320;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+    padding-bottom:80px;
+  }
+
+  /* ====== Utility ====== */
+  .container{max-width:var(--max-width);margin:0 auto;padding:20px;}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  h1,h2,h3{margin:0 0 12px 0}
+  p{margin:0 0 12px 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600;box-shadow:var(--shadow)}
+  .btn.secondary{background:transparent;color:var(--dark-blue);border:2px solid rgba(13,110,253,0.08)}
+  .muted{color:var(--muted);font-size:0.95rem}
+  .center{text-align:center}
+  .shadow{box-shadow:var(--shadow)}
+  a{color:inherit;text-decoration:none}
+
+  /* ====== Navbar ====== */
+  header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));backdrop-filter:blur(6px);border-bottom:1px solid rgba(11,27,60,0.04)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--dark-blue)}
+  .brand svg{width:36px;height:36px}
+  nav{display:flex;gap:12px;align-items:center}
+  .nav-link{padding:8px 10px;border-radius:8px;font-weight:600;color:var(--dark-blue)}
+  .nav-link:hover{background:rgba(13,110,253,0.06)}
+  .hamburger{display:none;border:0;background:none;font-size:22px}
+
+  /* ====== Hero ====== */
+  .hero{
+    position:relative;
+    min-height:62vh;
+    display:flex;
+    align-items:center;
+    padding:22px 14px;
+    margin-bottom:22px;
+    overflow:hidden;
+    border-radius:18px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(3,7,18,0.12), rgba(255,255,255,0.02));
+    pointer-events:none;
+    border-radius:18px;
+  }
+  .hero-bg{
+    position:absolute;inset:0;background-size:cover;background-position:center;filter:contrast(1.02) saturate(.95);
+    transform:scale(1.02);
+  }
+  .hero-card{
+    position:relative;z-index:2;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    padding:18px;border-radius:14px;max-width:720px;margin:auto;backdrop-filter: blur(6px);
+    box-shadow:var(--shadow);
+  }
+  .hero h1{font-size:1.6rem;color:var(--dark-blue);line-height:1.1}
+  .hero p{color:var(--muted);font-size:1rem}
+
+  /* CTA group */
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+  .phone-bubble{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--orange),#ff9a3d);color:#fff;padding:10px 12px;border-radius:12px;font-weight:700}
+
+  /* ====== Plans ====== */
+  .plans{padding:6px 0 18px}
+  .plans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .plan{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(11,27,60,0.04);transition:transform .28s ease, box-shadow .28s;display:flex;flex-direction:column;gap:12px}
+  .plan:hover{transform:translateY(-8px);box-shadow:0 16px 36px rgba(11,27,60,0.08)}
+  .plan .price{font-weight:800;font-size:1.2rem;color:var(--dark-blue)}
+  .badge{display:inline-block;padding:6px 8px;border-radius:8px;background:linear-gradient(90deg,var(--blue),#3b82f6);color:white;font-weight:700;font-size:0.8rem}
+
+  /* ====== Features ====== */
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .feature{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:linear-gradient(180deg, #ffffff, rgba(255,255,255,0.96));box-shadow:var(--shadow)}
+  .feature svg{width:36px;height:36px;flex:0 0 36px}
+
+  /* ====== Order Form & Modal ====== */
+  .order-section{padding:18px;margin-top:6px}
+  form .row{display:flex;flex-direction:column;gap:10px}
+  input,select,textarea{padding:12px;border-radius:10px;border:1px solid rgba(11,27,60,0.06);font-size:1rem}
+  .input-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .form-row{display:flex;gap:10px}
+  .small{font-size:0.9rem;color:var(--muted)}
+  .error{color:#c92a2a;font-size:0.85rem;margin-top:4px}
+
+  /* modal */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(11,27,60,0.35);z-index:120}
+  .modal.open{display:flex}
+  .modal-card{background:var(--card);padding:18px;border-radius:14px;width:min(520px,94%);box-shadow:0 30px 80px rgba(11,27,60,0.18);transform:translateY(12px);animation:pop .28s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* success toast */
+  .toast{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--blue),var(--dark-blue));color:#fff;padding:14px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:140;display:none}
+  .toast.show{display:block;animation:toast-in .32s ease}
+  @keyframes toast-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ====== Reviews Slider ====== */
+  .reviews{padding:18px 0}
+  .review-track{display:flex;gap:12px;overflow:hidden;padding-bottom:6px}
+  .review{min-width:260px;background:var(--card);padding:12px;border-radius:12px;border:1px solid rgba(11,27,60,0.04);box-shadow:var(--shadow)}
+  .avatar{width:48px;height:48px;border-radius:50%;flex:0 0 48px;overflow:hidden;background:#eee}
+
+  /* ====== Footer ====== */
+  footer{margin-top:26px;padding:22px;border-top:1px solid rgba(11,27,60,0.04);background:transparent}
+  .footer-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+
+  /* ====== Floating WhatsApp Button ====== */
+  .whatsapp{
+    position:fixed;right:18px;bottom:92px;background:linear-gradient(90deg,#25D366,#128C7E);color:#fff;padding:12px;border-radius:999px;display:flex;align-items:center;gap:10px;z-index:150;box-shadow:0 18px 36px rgba(0,0,0,0.18)
+  }
+  .whatsapp .dot{width:10px;height:10px;background:#fff;border-radius:50%}
+
+  /* ====== Responsive ====== */
+  @media(min-width:700px){
+    .hero{min-height:66vh;padding:40px}
+    .hero-card{max-width:none;margin-left:40px;border-radius:20px}
+    .plans-grid{grid-template-columns:repeat(4,1fr)}
+    .features{grid-template-columns:repeat(4,1fr)}
+    .input-grid{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr 1fr 1fr}
+    .hamburger{display:none}
+    nav{display:flex}
+  }
+  @media(max-width:699px){
+    .nav-links{display:none}
+    .hamburger{display:block}
+    .brand{gap:8px}
+  }
+
+  /* ====== Fade-in animation classes ====== */
+  .fade-in{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+  .fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner container">
+    <div class="brand" onclick="scrollToId('top')">
+      <!-- simple flame + cylinder logo -->
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden><defs></defs>
+        <g fill="none" stroke="none" stroke-width="1"><rect width="64" height="64" rx="12" fill="url(#g)"></rect></g>
+      </svg>
+      <div>
+        <div style="font-size:16px">GasQuick</div>
+        <div class="small muted">Fast & Safe Delivery</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="#plans">Plans</a>
+      <a class="nav-link" href="#why">Why Us</a>
+      <a class="nav-link" href="#order">Order</a>
+      <a class="nav-link" href="#reviews">Reviews</a>
+    </nav>
+
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn" href="#order">Order Now</a>
+      <button class="hamburger" aria-label="Menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero container" aria-label="Hero section">
+    <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1601582586348-9d8f6c5a9d5e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a2f45da5fedbe2cd6b4046b6c6fbe58');filter:brightness(.86) contrast(1.05)"></div>
+
+    <div class="hero-card">
+      <h1>Fast & Safe Gas Delivery to Your Home</h1>
+      <p class="muted">Order LPG cylinders online — delivered safely and quickly. 24/7 booking, certified technicians, and contactless drop-off.</p>
+
+      <div class="cta-row">
+        <a class="btn" href="#order">Order Now</a>
+        <button class="btn secondary" onclick="openModalWithType('14kg')">Quick Book</button>
+        <div class="phone-bubble" title="Call support">
+          <!-- phone icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.05.36 2.08.72 3.05a2 2 0 0 1-.45 2.11L8.09 11.91a16 16 0 0 0 6 6l1.02-1.02a2 2 0 0 1 2.11-.45c.97.36 2 .6 3.05.72A2 2 0 0 1 22 16.92z" fill="#fff"/>
+          </svg>
+          <span>+91 98765 43210</span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="muted">We follow strict safety & hygiene protocols. Track your delivery in real-time.</div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" class="plans container fade-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <h2>Gas Cylinder Plans</h2>
+        <div class="muted">Choose the right cylinder for your home or business</div>
+      </div>
+      <div class="muted">Payments: UPI, Card, COD</div>
+    </div>
+
+    <div class="plans-grid">
+      <!-- plan card -->
+      <div class="plan">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="badge">5 kg</div>
+            <div class="price">₹450</div>
+            <div class="muted">Household / Portable</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:end">
+            <img src="https://images.unsplash.com/photo-1606788075761-42b3ef3a5f5b?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=be3f1c7b4fe5f1aef8ad3d2a2d27c9f6" alt="5kg" style="width:84px;height:64px;object-fit:cover;border-radius:8px">
+            <button class="btn" onclick="openModalWithType('5kg')">Order</button>
+          </div>
+        </div>
+        <ul style="margin:8px 0 0 16px;padding:0;color:var(--muted)">
+          <li>Lightweight & portable</li>
+          <li>Ideal for small kitchens</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="badge">14 kg</div>
+            <div class="price">₹950</div>
+            <div class="muted">Standard Household</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:end">
+            <img src="https://images.unsplash.com/photo-1582719478437-c8aefe421bff?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=4c03f4c0a3b3d4c2e3d6a2c7c6a8fc3b" alt="14kg" style="width:84px;height:64px;object-fit:cover;border-radius:8px">
+            <button class="btn" onclick="openModalWithType('14kg')">Order</button>
+          </div>
+        </div>
+        <ul style="margin:8px 0 0 16px;padding:0;color:var(--muted)">
+          <li>Most popular choice</li>
+          <li>Certified refill & safety check</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="badge">19 kg</div>
+            <div class="price">₹1250</div>
+            <div class="muted">Large households / Small businesses</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:end">
+            <img src="https://images.unsplash.com/photo-1617680613052-861d1f9c3f9a?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2959cc3c1a7e3d2e0b2fd9f9b7e6cf2d" alt="19kg" style="width:84px;height:64px;object-fit:cover;border-radius:8px">
+            <button class="btn" onclick="openModalWithType('19kg')">Order</button>
+          </div>
+        </div>
+        <ul style="margin:8px 0 0 16px;padding:0;color:var(--muted)">
+          <li>More capacity</li>
+          <li>Best for frequent cooking</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="badge">Commercial</div>
+            <div class="price">Contact</div>
+            <div class="muted">Bulk & industrial</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:end">
+            <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3d1d6f9f3b5ee0b4b4f2c4f2c4d3a1" alt="Commercial" style="width:84px;height:64px;object-fit:cover;border-radius:8px">
+            <button class="btn" onclick="openModalWithType('Commercial')">Contact Us</button>
+          </div>
+        </div>
+        <ul style="margin:8px 0 0 16px;padding:0;color:var(--muted)">
+          <li>Bulk discounts</li>
+          <li>Priority delivery</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" class="container fade-in" style="margin-top:10px">
+    <h2>Why Choose Us</h2>
+    <div class="muted">Trusted, certified, and fast — here’s what sets us apart</div>
+
+    <div class="features" style="margin-top:12px">
+      <div class="feature">
+        <!-- fast delivery icon -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M3 12h13" stroke="#0d6efd" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M13 5l6 7" stroke="#ff7a00" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <div style="font-weight:700">Fast Delivery</div>
+          <div class="small muted">Get cylinders delivered within hours in your area</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <!-- shield icon -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M12 2l7 3v6c0 5-3.58 9.74-7 11-3.42-1.26-7-6-7-11V5l7-3z" stroke="#0d6efd" stroke-width="1.6" fill="none"></path>
+        </svg>
+        <div>
+          <div style="font-weight:700">Safety Certified</div>
+          <div class="small muted">All cylinders undergo pressure & leak checks</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <!-- price tag -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M3 7.5V3h4.5L20.5 16 16 20.5 3 7.5z" stroke="#0d6efd" stroke-width="1.6" fill="none"></path>
+        </svg>
+        <div>
+          <div style="font-weight:700">Low Price</div>
+          <div class="small muted">Competitive rates & transparent pricing</div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <!-- tracking -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path d="M12 2v10l3 3" stroke="#ff7a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="12" cy="12" r="10" stroke="#0d6efd" stroke-width="1.2"></circle>
+        </svg>
+        <div>
+          <div style="font-weight:700">Online Tracking</div>
+          <div class="small muted">Know exactly when your cylinder will arrive</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section id="order" class="order-section container fade-in">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h2>Place an Order</h2>
+        <div class="muted">Fill details below and we’ll confirm your delivery</div>
+      </div>
+      <div class="muted">Secure & Contactless</div>
+    </div>
+
+    <div style="margin-top:12px" class="shadow" >
+      <form id="orderForm" class="container" onsubmit="submitForm(event)" novalidate>
+        <div class="input-grid" style="padding:12px">
+          <input type="text" id="name" placeholder="Full name" required aria-required="true" />
+          <input type="tel" id="phone" placeholder="Phone (e.g., 9876543210)" required />
+        </div>
+
+        <div style="padding:12px" class="input-grid">
+          <select id="cylType" required>
+            <option value="">Select cylinder type</option>
+            <option>5kg</option>
+            <option>14kg</option>
+            <option>19kg</option>
+            <option>Commercial</option>
+          </select>
+          <select id="payment" required>
+            <option value="">Payment option</option>
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Cash on Delivery</option>
+          </select>
+        </div>
+
+        <div style="padding:12px">
+          <textarea id="address" rows="3" placeholder="Delivery address (house no, street, landmark, city)" required></textarea>
+        </div>
+
+        <div style="display:flex;gap:12px;padding:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn" type="submit">Confirm Order</button>
+          <button type="button" class="btn secondary" onclick="quickWhatsAppOrder()">Order via WhatsApp</button>
+          <div class="small muted">We'll call you to confirm shipment & ETA</div>
+        </div>
+
+        <div id="formError" class="error" role="status" style="display:none"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews container fade-in">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div>
+        <h2>Customer Reviews</h2>
+        <div class="muted">Real reviews from satisfied customers</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button onclick="prevReview()" class="btn secondary">‹</button>
+        <button onclick="nextReview()" class="btn secondary">›</button>
+      </div>
+    </div>
+
+    <div class="review-track" id="reviewTrack" aria-live="polite">
+      <div class="review">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7c6b3b8a1d2b" alt="avatar" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <div style="font-weight:700">Ravi K.</div>
+            <div class="small muted">Bengaluru</div>
+          </div>
+        </div>
+        <p style="margin-top:10px">Ordered a 14kg cylinder late at night — delivered in 90 minutes. Excellent service and very professional staff.</p>
+      </div>
+
+      <div class="review">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=bbd4f5e3a5d7" alt="avatar" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <div style="font-weight:700">Sana P.</div>
+            <div class="small muted">Mumbai</div>
+          </div>
+        </div>
+        <p style="margin-top:10px">Friendly delivery, checked the cylinder for leaks and showed the certificate. Reasonable pricing too.</p>
+      </div>
+
+      <div class="review">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1545996124-2f7b26b7d17a?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ed3a6f1e9a5e" alt="avatar" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <div style="font-weight:700">Amit R.</div>
+            <div class="small muted">Delhi</div>
+          </div>
+        </div>
+        <p style="margin-top:10px">Bulk order for my café. Great discounts and on-time delivery every time.</p>
+      </div>
+
+      <div class="review">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="avatar"><img src="https://images.unsplash.com/photo-1548167622-9c5b6f8b3a3e?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=5a3d0f4c7fde" alt="avatar" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <div style="font-weight:700">Meera S.</div>
+            <div class="small muted">Pune</div>
+          </div>
+        </div>
+        <p style="margin-top:10px">Safe contactless delivery and the cylinder fit perfectly. Highly recommend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div style="font-weight:800">GasQuick</div>
+        <div class="muted small">Fast & Safe Gas Delivery</div>
+        <div style="margin-top:10px">Support: +91 98765 43210</div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Company</div>
+        <div class="muted small">About · Careers · Contact</div>
+      </div>
+
+      <div>
+        <div style="font-weight:700">Follow</div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <a href="#" class="muted small">Facebook</a>
+          <a href="#" class="muted small">Instagram</a>
+          <a href="#" class="muted small">Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Floating WhatsApp -->
+<a class="whatsapp" id="whatsappBtn" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <path d="M20.5 3.5A11.9 11.9 0 0 0 12 1.5C6 1.5 1.5 6 1.5 12a11 11 0 0 0 1.9 6.2L1.5 22.5l3  -1A11.9 11.9 0 0 0 12 22.5c6 0 10.5-4.5 10.5-10.5 0-2.9-1.1-5.6-3-7.5z" stroke="#fff" stroke-width="0.6" fill="#fff"/>
+  </svg>
+  <span style="font-weight:700">WhatsApp</span>
+</a>
+
+<!-- Modal for quick order -->
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 class="modal-title">Quick Order</h3>
+        <div class="muted small">Complete your booking</div>
+      </div>
+      <button onclick="closeModal()" class="btn secondary" aria-label="Close">Close</button>
+    </div>
+
+    <div style="margin-top:12px">
+      <form id="modalForm" onsubmit="submitModalForm(event)" novalidate>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <input type="text" id="mname" placeholder="Full name" required />
+          <input type="tel" id="mphone" placeholder="Phone" required />
+          <select id="mcyl" required><option value="">Cylinder</option><option>5kg</option><option>14kg</option><option>19kg</option><option>Commercial</option></select>
+          <textarea id="maddr" rows="3" placeholder="Delivery address" required></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="btn">Confirm</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Success toast -->
+<div class="toast" id="toast">Order placed! We'll call you to confirm the delivery.</div>
+
+<script>
+/* ====== Basic interactivity & animations ====== */
+
+/* Mobile menu (simple toggle) */
+function toggleMobileMenu(){
+  const nav = document.querySelector('.nav-links');
+  if(!nav) return;
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+}
+
+/* Smooth scroll for internal links */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const id = this.getAttribute('href');
+    if(!id || id === '#') return;
+    e.preventDefault();
+    const el = document.querySelector(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* Fade-in reveal on scroll */
+const observers = [];
+document.querySelectorAll('.fade-in').forEach(el=>{
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  obs.observe(el);
+  observers.push(obs);
+});
+
+/* Modal logic */
+const modal = document.getElementById('orderModal');
+function openModalWithType(type){
+  if(type){
+    document.getElementById('mcyl').value = type;
+  }
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+}
+
+/* Quick WhatsApp order: prefilled message */
+const WHATSAPP_NUMBER = '919876543210'; // change to your number (country + number, no + or 00)
+function quickWhatsAppOrder(){
+  const name = document.getElementById('name').value || '';
+  const phone = document.getElementById('phone').value || '';
+  const type = document.getElementById('cylType').value || '';
+  const addr = document.getElementById('address').value || '';
+  const text = `Hi, I'd like to order a gas cylinder.\nName: ${name}\nPhone: ${phone}\nCylinder: ${type}\nAddress: ${addr}`;
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url,'_blank');
+}
+
+/* Set WhatsApp button link with a friendly message */
+function setWhatsAppButton(){
+  const msg = encodeURIComponent("Hi GasQuick, I want to order a gas cylinder. Please contact me.");
+  const btn = document.getElementById('whatsappBtn');
+  btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+}
+setWhatsAppButton();
+
+/* Simple review slider */
+let reviewIndex = 0;
+const reviewTrack = document.getElementById('reviewTrack');
+const reviews = Array.from(reviewTrack.children);
+function showReview(idx){
+  const width = reviews[0].getBoundingClientRect().width + 12;
+  reviewTrack.scrollTo({left: idx * width, behavior: 'smooth'});
+}
+function nextReview(){ reviewIndex = Math.min(reviews.length-1, reviewIndex+1); showReview(reviewIndex); }
+function prevReview(){ reviewIndex = Math.max(0, reviewIndex-1); showReview(reviewIndex); }
+/* auto-play */
+setInterval(()=>{ reviewIndex = (reviewIndex + 1) % reviews.length; showReview(reviewIndex); }, 4500);
+
+/* Basic form validation (main form) */
+function validatePhone(num){
+  // simple 10-digit Indian phone pattern (loose)
+  return /^[6-9]\d{9}$/.test(num.trim());
+}
+
+function submitForm(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const type = document.getElementById('cylType').value;
+  const payment = document.getElementById('payment').value;
+  const address = document.getElementById('address').value.trim();
+  const errorEl = document.getElementById('formError');
+  errorEl.style.display = 'none';
+  errorEl.textContent = '';
+
+  if(!name) { showFormError('Please enter your full name.'); return; }
+  if(!validatePhone(phone)) { showFormError('Please provide a valid 10-digit phone number.'); return; }
+  if(!type) { showFormError('Please select a cylinder type.'); return; }
+  if(!payment) { showFormError('Choose a payment option.'); return; }
+  if(!address || address.length < 10) { showFormError('Please provide a complete delivery address.'); return; }
+
+  // Simulate submission (in production: send to server)
+  displayToast('Order placed! We will call to confirm delivery.');
+  document.getElementById('orderForm').reset();
+  // optionally open whatsapp to confirm
+  // quickWhatsAppOrder();
+}
+
+function showFormError(msg){
+  const errorEl = document.getElementById('formError');
+  errorEl.style.display = 'block';
+  errorEl.textContent = msg;
+  errorEl.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* Modal form submission */
+function submitModalForm(e){
+  e.preventDefault();
+  const name = document.getElementById('mname').value.trim();
+  const phone = document.getElementById('mphone').value.trim();
+  const cyl = document.getElementById('mcyl').value;
+  const addr = document.getElementById('maddr').value.trim();
+  if(!name || !phone || !cyl || !addr){ alert('Please fill all fields'); return; }
+  if(!validatePhone(phone)){ alert('Enter a valid 10-digit phone number'); return; }
+  closeModal();
+  displayToast('Thanks! Quick order received. We will contact you shortly.');
+  document.getElementById('modalForm').reset();
+}
+
+/* toast */
+function displayToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 4200);
+}
+
+/* Accessibility: close modal on ESC */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+/* Open modal with param from plan buttons when clicking Order */
+document.querySelectorAll('.plan .btn').forEach(b=>{
+  b.addEventListener('click', ()=> {
+    // if button is inside a plan with a badge, get badge text
+    const plan = b.closest('.plan');
+    const badge = plan && plan.querySelector('.badge');
+    const type = badge ? badge.textContent.trim() : '';
+    openModalWithType(type);
+  });
+});
+
+/* ensure top scroll position on initial load for mobile */
+window.addEventListener('load', ()=> window.scrollTo({top:0}));
+</script>
+</body>
+</html>
